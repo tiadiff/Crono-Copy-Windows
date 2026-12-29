@@ -2,6 +2,7 @@
 
 [![Latest release](https://img.shields.io/github/v/release/tiadiff/Crono-Copy-Windows)](https://github.com/tiadiff/Crono-Copy-Windows/releases/latest)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A clipboard manager that stays out of the way. Copy as you always do with `Ctrl+C`: Crono-Copy keeps the last 15 texts, and a right-click on its icon near the clock brings any of them back.
 
@@ -46,3 +47,7 @@ The program is in `bin\Release\net10.0-windows`. Written in C# with Windows Form
 ## On a Mac?
 
 [Crono-Copy for macOS](https://github.com/tiadiff/Crono-Copy) does the same in the menu bar.
+
+## License
+
+[MIT](LICENSE)
