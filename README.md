@@ -1,42 +1,48 @@
-# Crono-Copy for Windows
+# Crono-Copy for Windows: clipboard history in the system tray
 
-Crono-Copy is a lightweight, background-running clipboard manager for Windows. It automatically keeps track of the texts you copy (using `Ctrl+C`) and stores them in a convenient history accessible from your system tray. 
+[![Latest release](https://img.shields.io/github/v/release/tiadiff/Crono-Copy-Windows)](https://github.com/tiadiff/Crono-Copy-Windows/releases/latest)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
 
-This is the Windows counterpart to the [macOS version of Crono-Copy](https://github.com/tiadiff/Crono-Copy).
+A clipboard manager that stays out of the way. Copy as you always do with `Ctrl+C`: Crono-Copy keeps the last 15 texts, and a right-click on its icon near the clock brings any of them back.
+
+**[Download](https://github.com/tiadiff/Crono-Copy-Windows/releases/latest)** · [How to use it](#how-to-use-it) · [Good to know](#good-to-know) · [Build from source](#build-from-source)
 
 ## Features
 
-- **Unobtrusive**: Runs completely in the background. No main window to get in your way.
-- **System Tray Integration**: Access your copied history by simply right-clicking the Crono-Copy icon in the system tray.
-- **Smart History**: Keeps the last 15 copied text snippets. Long texts are cleanly truncated in the menu for readability.
-- **Instant Paste Ready**: Click any item in the history to instantly copy it back to your clipboard, ready to be pasted.
-- **Efficient**: Uses native Windows APIs (`AddClipboardFormatListener`) to monitor clipboard changes without polling, ensuring zero impact on your system's performance.
+- **Always at hand.** The history is one right-click away. There is no window to manage.
+- **No duplicates.** A text copied again moves to the top of the list.
+- **Light.** Windows tells the app when the clipboard changes, so it does nothing the rest of the time.
+- **Private.** The history is kept in memory and never written to disk.
 
-## Installation
+## How to use it
 
-1. Go to the [Releases](https://github.com/tiadiff/Crono-Copy-Windows/releases) page.
-2. Download the latest `vX.X.X.zip` archive.
-3. Extract the archive to a folder of your choice.
-4. Run `CronoCopy.exe`.
+1. Download the ZIP from the [latest release](https://github.com/tiadiff/Crono-Copy-Windows/releases/latest), extract it and start `CronoCopy.exe`. It needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
+2. Copy some texts.
+3. Right-click the icon in the system tray and choose the text you need. It is on the clipboard again, ready for `Ctrl+V`.
 
-The application will immediately start in the system tray.
+*Clear History* empties the list, *Exit* closes the app.
 
-## Usage
+**To start it with Windows,** press `Win+R`, type `shell:startup` and put a shortcut to `CronoCopy.exe` in the folder that opens.
 
-1. Select and copy any text as you normally would (e.g., `Ctrl+C`).
-2. Right-click the Crono-Copy icon in the system tray (bottom right of your screen).
-3. Click on any item in the history to copy it back to your clipboard.
-4. Paste it wherever you need it!
+## Good to know
 
-Use the "Clear History" option in the context menu to empty your current clipboard history.
+- Only texts are kept, not images or files.
+- The menu shows the first 50 characters of each text. The whole text is copied.
+- The history is lost when the app is closed or the PC is turned off.
+- Passwords that you copy are in the list too, until they are pushed out or you clear it.
 
-## Building from source
+## Build from source
 
-This project is built using .NET 10 Windows Forms. 
+You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-```bash
+```powershell
 git clone https://github.com/tiadiff/Crono-Copy-Windows.git
 cd Crono-Copy-Windows
 dotnet build -c Release
 ```
-The compiled executable will be located in `bin\Release\net10.0-windows\`.
+
+The program is in `bin\Release\net10.0-windows`. Written in C# with Windows Forms, without other libraries.
+
+## On a Mac?
+
+[Crono-Copy for macOS](https://github.com/tiadiff/Crono-Copy) does the same in the menu bar.
