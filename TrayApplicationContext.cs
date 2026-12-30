@@ -35,7 +35,8 @@ namespace CronoCopy
             // Initialize Tray Icon
             trayIcon = new NotifyIcon()
             {
-                Icon = new Icon("icon.ico"), // Assumes icon.ico is in the output folder
+                // The icon is beside the program, whatever folder it is started from
+                Icon = new Icon(Path.Combine(AppContext.BaseDirectory, "icon.ico")),
                 ContextMenuStrip = contextMenu,
                 Visible = true,
                 Text = "Crono-Copy"
