@@ -1,53 +1,73 @@
-# Crono-Copy for Windows: clipboard history in the system tray
+# Crono-Copy for Windows
 
+[![Windows build](https://github.com/tiadiff/Crono-Copy-Windows/actions/workflows/windows.yml/badge.svg)](https://github.com/tiadiff/Crono-Copy-Windows/actions/workflows/windows.yml)
 [![Latest release](https://img.shields.io/github/v/release/tiadiff/Crono-Copy-Windows)](https://github.com/tiadiff/Crono-Copy-Windows/releases/latest)
-![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-A clipboard manager that stays out of the way. Copy as you always do with `Ctrl+C`: Crono-Copy keeps the last 15 texts, and a right-click on its icon near the clock brings any of them back.
+Find a copied paragraph or screenshot without leaving your keyboard. Press **Ctrl+Shift+V**, search the last **200 text and image entries**, preview the result and press **Enter** to put it back on the clipboard.
 
-**[Download](https://github.com/tiadiff/Crono-Copy-Windows/releases/latest)** · [How to use it](#how-to-use-it) · [Good to know](#good-to-know) · [Build from source](#build-from-source)
+**[Download for Windows x64](https://github.com/tiadiff/Crono-Copy-Windows/releases/latest)** · [Install](#install) · [Shortcuts](#shortcuts) · [Privacy policy](PRIVACY.md) · [Code signing policy](#code-signing-policy)
 
-## Features
+> [!IMPORTANT]
+> **Upgrading from 1.x?** Version 2 saves text and images on your PC across restarts. It does not filter passwords, private messages or sensitive screenshots. [Read how storage and deletion work](PRIVACY.md) before you start it.
 
-- **Always at hand.** The history is one right-click away. There is no window to manage.
-- **No duplicates.** A text copied again moves to the top of the list.
-- **Light.** Windows tells the app when the clipboard changes, so it does nothing the rest of the time.
-- **Private.** The history is kept in memory and never written to disk.
+![Crono-Copy in dark mode: pinned items and recent clips on the left, a selected mountain illustration on the right](docs/images/crono-copy-windows.png)
 
-## How to use it
+*The Windows app with a separate demonstration history. All text and artwork in this screenshot are synthetic.*
 
-1. Download the ZIP from the [latest release](https://github.com/tiadiff/Crono-Copy-Windows/releases/latest), extract it and start `CronoCopy.exe`. It needs the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0).
-2. Copy some texts.
-3. Right-click the icon in the system tray and choose the text you need. It is on the clipboard again, ready for `Ctrl+V`.
+## Install
 
-*Clear History* empties the list, *Exit* closes the app.
+1. Install the [Microsoft .NET 10 Desktop Runtime for Windows x64](https://dotnet.microsoft.com/download/dotnet/10.0) if it is not already installed.
+2. Exit any older instance from the tray menu. Download the Windows ZIP from [Releases](https://github.com/tiadiff/Crono-Copy-Windows/releases/latest), not the source archive. Extract the entire ZIP into a folder you control.
+3. Open `CronoCopy.exe`. Keep `icon.ico` and the other files beside it. The app runs in the notification area near the clock.
 
-**To start it with Windows,** press `Win+R`, type `shell:startup` and put a shortcut to `CronoCopy.exe` in the folder that opens.
+To launch it at sign-in, **Ctrl+click** the tray icon and select **Start with Windows**. To uninstall, turn this option off, choose **Exit**, and remove the extracted folder. [Saved history is separate](PRIVACY.md#your-controls).
 
-## Good to know
+## Using the history
 
-- Only texts are kept, not images or files.
-- The menu shows the first 50 characters of each text. The whole text is copied.
-- The history is lost when the app is closed or the PC is turned off.
-- Passwords that you copy are in the list too, until they are pushed out or you clear it.
+- **Find a clip.** Click either mouse button on the tray icon or press **Ctrl+Shift+V**. Type to search text, or look for images using `image`, `png` or a resolution such as `1200x1080`.
+- **Check before copying.** The right pane shows the selected text or image. Expand it for a larger view, format JSON for reading or save an image as a PNG.
+- **Keep favorites.** Pin an item to keep it at the top. Pinned items count toward the 200 slots but survive normal eviction and clearing unpinned items.
+- **Choose a theme.** Use the theme control for light, dark or system mode. If another app has the global shortcut, use the tray icon instead.
+
+## Shortcuts
+
+| Action | Shortcut |
+| --- | --- |
+| Open or hide history | `Ctrl+Shift+V` or click the tray icon |
+| Focus search | `Ctrl+F` |
+| Move through results | `↑` / `↓` or `Page Up` / `Page Down` |
+| Copy the selected item again | `Enter` or click a row |
+| Copy one of the first nine results | `Alt+1` through `Alt+9` |
+| Pin or unpin | `Ctrl+P` or right-click a row |
+| Open the full viewer | `Ctrl+Enter` or `Ctrl+click` a row |
+| Remove the selected entry | `Shift+Delete` |
+| Open startup, theme, clear and exit controls | `Ctrl+click` the tray icon |
 
 ## Build from source
 
-You need Windows and the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+Use the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) on Windows. No third-party NuGet packages are required.
 
 ```powershell
 git clone https://github.com/tiadiff/Crono-Copy-Windows.git
 cd Crono-Copy-Windows
-dotnet build -c Release
+dotnet build CronoCopy.csproj -c Release
 ```
 
-The program is in `bin\Release\net10.0-windows`. Written in C# with Windows Forms, without other libraries.
+The [GitHub Actions workflow](.github/workflows/windows.yml) builds the Windows x64 package and verifies its version, product metadata and required files. See the [changelog](CHANGELOG.md) for release history.
 
-## On a Mac?
+## Code signing policy
 
-[Crono-Copy for macOS](https://github.com/tiadiff/Crono-Copy) does the same in the menu bar.
+**Version 2.0.0 and earlier releases are unsigned.** The project is preparing an application to the [SignPath Foundation](https://signpath.org/). A successful Windows build is not a digital signature.
+
+If the project is accepted, the following policy will apply:
+
+- Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+- **Author, committer and reviewer:** [tiadiff](https://github.com/tiadiff). Changes from other contributors require review before merging.
+- **Release approver:** [tiadiff](https://github.com/tiadiff). Each signing request requires manual approval. Team members must use multi-factor authentication on GitHub and SignPath.
+- Only the project's own Windows binaries built from this repository on GitHub-hosted runners may be signed. Third-party binaries are excluded. Product names and versions must match across the submitted binaries.
+- [Privacy policy](PRIVACY.md): what the app reads, where history is saved and how to remove it.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) · [Windows issues](https://github.com/tiadiff/Crono-Copy-Windows/issues) · [Separate macOS project](https://github.com/tiadiff/Crono-Copy)
